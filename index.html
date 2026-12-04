@@ -3,238 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مولّد بطاقات VCF الفوري مع الصورة واللوكاليزاسيون</title>
+  <title>Mon Salon Kenitra — صالونات ومفروشات</title>
   <style>
     :root {
-      --bg: #0c0c0b;
-      --card: #161512;
-      --input-bg: #1f1d19;
-      --gold: #c5a059;
+      --bg: #090909;
+      --card: #131210;
+      --card-hover: #1c1a16;
+      --gold: #c8a456;
       --gold-light: #e5c482;
-      --border: rgba(197, 160, 89, 0.28);
+      --border: rgba(200, 164, 86, 0.25);
       --text: #fbf9f5;
-      --muted: #b8b1a2;
+      --muted: #b5aea0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #1b1812 0%, var(--bg) 65%);
+      background: radial-gradient(circle at top, #1d1911 0%, var(--bg) 68%);
       color: var(--text);
       min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px 14px;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .header h1 {
-      font-size: 1.7rem;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    @media (max-width: 780px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .panel {
+    .card {
+      width: 100%;
+      max-width: 440px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
-    .panel-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    .logo-wrap {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      border: 1.5px solid var(--gold);
+      background: #090909;
+      overflow: hidden;
     }
 
-    .smart-box {
-      background: rgba(197, 160, 89, 0.05);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 16px;
-    }
-
-    .smart-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-
-    .smart-textarea {
+    .logo-wrap img {
       width: 100%;
-      min-height: 95px;
-      resize: vertical;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.84rem;
-      line-height: 1.45;
-      outline: none;
-    }
-
-    .smart-textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .mode-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #14110b;
-      border-color: transparent;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
-
-    label {
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
       display: block;
-      font-size: 0.84rem;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .subtitle {
       color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    input, textarea {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 10px 12px;
       font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s;
+      margin-bottom: 22px;
     }
 
-    input:focus, textarea:focus {
-      border-color: var(--gold);
+    .btns {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
-    input[type="file"] {
-      padding: 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .photo-box {
+    .btn {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
-    }
-
-    .photo-preview {
-      width: 64px;
-      height: 64px;
-      border-radius: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      object-fit: cover;
-      display: none;
-      flex-shrink: 0;
-    }
-
-    .photo-meta {
-      font-size: 0.8rem;
-      color: var(--gold-light);
-      margin-top: 6px;
-      line-height: 1.4;
-    }
-
-    #vcfOutput {
-      min-height: 360px;
-      resize: vertical;
-      direction: ltr;
-      text-align: left;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.45;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .action-btn {
-      flex: 1;
-      min-width: 125px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      text-decoration: none;
       font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: 0.2s ease;
+      font-size: 0.95rem;
+      transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+      border: 1px solid var(--border);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
     }
 
     .btn-primary {
@@ -244,581 +105,45 @@
     }
 
     .btn-secondary {
-      background: var(--input-bg);
+      background: var(--card-hover);
       color: var(--text);
     }
 
-    .action-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.95;
-    }
-
-    .status {
-      margin-top: 10px;
-      min-height: 20px;
-      font-size: 0.84rem;
-      color: var(--gold-light);
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>مولّد بطاقات VCF الفوري</h1>
-      <p>مضبوط على اسم ملف التصويرة لـ GitHub مع دعم اللوكاليزاسيون و Base64</p>
+  <main class="card">
+    <div class="logo-wrap">
+      <img src="file_000000007ba88246a3f4d04fa65f21fc.png" alt="Mon Salon Kenitra" />
     </div>
 
-    <div class="grid">
-      <div class="panel">
-        <div class="panel-title">اللصق التلقائي والمعلومات</div>
+    <h1>Mon Salon Kenitra</h1>
+    <p class="subtitle">صالونات ومفروشات — القنيطرة</p>
 
-        <div class="smart-box">
-          <label for="bulkInput">لصق سريع مرتب (سطر لكل معلومة أو سطر واحد مفصول بـ |)</label>
-          <div class="smart-hint" id="orderHint">
-            ترتيب الشركة: اسم الشركة | التخصص | اسم الملف | اسم التصويرة | الهاتف الرئيسي | الثانوي | البريد | الرابط | العنوان | المدينة | البلد | GPS | رابط الخريطة | ملاحظة
-          </div>
-          <textarea id="bulkInput" class="smart-textarea" spellcheck="false"></textarea>
-          <div class="actions" style="margin-top: 8px;">
-            <button type="button" class="action-btn btn-secondary" id="applyBulkBtn">توزيع النص على الحقول</button>
-          </div>
-        </div>
+    <div class="btns">
+      <a class="btn btn-primary" href="mon-salon-kenitra.vcf" download="mon-salon-kenitra.vcf">
+        حفظ جهة الاتصال (VCF)
+      </a>
 
-        <div class="mode-switch">
-          <button type="button" class="mode-btn" id="modePersonBtn">فرد</button>
-          <button type="button" class="mode-btn active" id="modeCompanyBtn">شركة</button>
-        </div>
+      <a class="btn btn-secondary" href="https://maps.app.goo.gl/v546eWgCo6fBzbrC8" target="_blank" rel="noopener noreferrer">
+        الموقع على Google Maps
+      </a>
 
-        <div id="personFields" class="row-2 hidden">
-          <div class="field">
-            <label for="firstName">الاسم الشخصي (Prénom)</label>
-            <input id="firstName" type="text" />
-          </div>
-          <div class="field">
-            <label for="lastName">الاسم العائلي (Nom)</label>
-            <input id="lastName" type="text" />
-          </div>
-        </div>
+      <a class="btn btn-secondary" href="https://www.instagram.com/monsalon_kenitra/" target="_blank" rel="noopener noreferrer">
+        إنستغرام Mon Salon
+      </a>
 
-        <div id="companyFields">
-          <div class="field">
-            <label for="companyName">اسم الشركة</label>
-            <input id="companyName" type="text" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="title">الصفة / التخصص (TITLE)</label>
-            <input id="title" type="text" />
-          </div>
-          <div class="field">
-            <label for="fileName">اسم ملف VCF (بلا .vcf)</label>
-            <input id="fileName" type="text" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="imageFileName">اسم ملف التصويرة</label>
-            <input id="imageFileName" type="text" dir="ltr" value="file_000000007ba88246a3f4d04fa65f21fc.png" />
-          </div>
-          <div class="field">
-            <label for="phoneMain">الهاتف الرئيسي / WhatsApp</label>
-            <input id="phoneMain" type="text" dir="ltr" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="phoneAlt">هاتف ثانوي</label>
-            <input id="phoneAlt" type="text" dir="ltr" />
-          </div>
-          <div class="field">
-            <label for="email">البريد الإلكتروني</label>
-            <input id="email" type="email" dir="ltr" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="url">رابط الموقع أو إنستغرام</label>
-            <input id="url" type="text" dir="ltr" />
-          </div>
-          <div class="field">
-            <label for="street">العنوان / الشارع / المحل</label>
-            <input id="street" type="text" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="city">المدينة</label>
-            <input id="city" type="text" />
-          </div>
-          <div class="field">
-            <label for="country">البلد</label>
-            <input id="country" type="text" />
-          </div>
-        </div>
-
-        <div class="row-2">
-          <div class="field">
-            <label for="geo">إحداثيات الموقع GPS (lat, lng)</label>
-            <input id="geo" type="text" dir="ltr" />
-          </div>
-          <div class="field">
-            <label for="mapUrl">رابط الخريطة (Google Maps)</label>
-            <input id="mapUrl" type="text" dir="ltr" />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="note">ملاحظة إضافية (NOTE)</label>
-          <input id="note" type="text" />
-        </div>
-
-        <div class="field">
-          <label for="pic">اختيار صورة من الجهاز (اختياري لـ Base64، أو الاعتماد على اسم الملف أعلاه)</label>
-          <div class="photo-box">
-            <img id="photoPreview" class="photo-preview" alt="معاينة الصورة" />
-            <div style="flex: 1;">
-              <input type="file" id="pic" accept="image/jpeg,image/png,image/*" />
-              <div class="photo-meta" id="photoInfo">الاسم المعتمد: file_000000007ba88246a3f4d04fa65f21fc.png</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">كود VCF الجاهز</div>
-        <textarea id="vcfOutput" spellcheck="false" readonly></textarea>
-
-        <div class="actions">
-          <button class="action-btn btn-primary" id="downloadBtn" type="button">تحميل ملف .vcf</button>
-          <button class="action-btn btn-secondary" id="copyBtn" type="button">نسخ الكود</button>
-          <button class="action-btn btn-secondary" id="clearBtn" type="button">تفريغ الكل</button>
-        </div>
-        <div class="status" id="statusMsg"></div>
-      </div>
+      <a class="btn btn-secondary" href="tel:+212654840970">
+        اتصال هاتفي
+      </a>
     </div>
-  </div>
 
-  <script>
-    const DEFAULT_IMAGE_NAME = "file_000000007ba88246a3f4d04fa65f21fc.png";
-    let currentMode = "company";
-
-    const fields = {
-      bulkInput: document.getElementById("bulkInput"),
-      firstName: document.getElementById("firstName"),
-      lastName: document.getElementById("lastName"),
-      companyName: document.getElementById("companyName"),
-      title: document.getElementById("title"),
-      fileName: document.getElementById("fileName"),
-      imageFileName: document.getElementById("imageFileName"),
-      phoneMain: document.getElementById("phoneMain"),
-      phoneAlt: document.getElementById("phoneAlt"),
-      email: document.getElementById("email"),
-      url: document.getElementById("url"),
-      street: document.getElementById("street"),
-      city: document.getElementById("city"),
-      country: document.getElementById("country"),
-      geo: document.getElementById("geo"),
-      mapUrl: document.getElementById("mapUrl"),
-      note: document.getElementById("note"),
-      pic: document.getElementById("pic"),
-      photoPreview: document.getElementById("photoPreview"),
-      photoInfo: document.getElementById("photoInfo"),
-      output: document.getElementById("vcfOutput"),
-      status: document.getElementById("statusMsg")
-    };
-
-    const modePersonBtn = document.getElementById("modePersonBtn");
-    const modeCompanyBtn = document.getElementById("modeCompanyBtn");
-    const personFields = document.getElementById("personFields");
-    const companyFields = document.getElementById("companyFields");
-    const orderHint = document.getElementById("orderHint");
-
-    let currentPhotoField = "";
-    let currentPhotoDimensions = "";
-    let hasUploadedImage = false;
-
-    function foldLines(str, size = 72) {
-      const parts = [];
-      for (let i = 0; i < str.length; i += size) {
-        const slice = str.slice(i, i + size);
-        parts.push(i === 0 ? slice : " " + slice);
-      }
-      return parts.join("\r\n");
-    }
-
-    function escapeVcf(val) {
-      return (val || "")
-        .replace(/\\/g, "\\\\")
-        .replace(/\n/g, "\\n")
-        .replace(/;/g, "\\;")
-        .replace(/,/g, "\\,");
-    }
-
-    function cleanPhone(raw) {
-      return (raw || "").trim().replace(/[^\d+]/g, "");
-    }
-
-    function formatGeo(raw) {
-      const clean = (raw || "").trim();
-      if (!clean) return "";
-      const parts = clean.split(/[;,/\s]+/).map((p) => p.trim()).filter(Boolean);
-      if (parts.length >= 2) {
-        return `${parts[0]};${parts[1]}`;
-      }
-      return clean;
-    }
-
-    function sanitizeFileName(name) {
-      const cleaned = (name || "contact")
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9-_]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-      return cleaned || "contact";
-    }
-
-    function cleanImageName(raw) {
-      return (raw || "").trim().replace(/^\/+/, "");
-    }
-
-    function syncImagePreviewByName() {
-      const imgName = cleanImageName(fields.imageFileName.value);
-      if (hasUploadedImage) return;
-
-      if (!imgName) {
-        fields.photoPreview.style.display = "none";
-        fields.photoPreview.removeAttribute("src");
-        fields.photoInfo.textContent = "لم يتم تحديد اسم تصويرة بعد.";
-        return;
-      }
-
-      fields.photoPreview.src = imgName;
-      fields.photoPreview.style.display = "block";
-      fields.photoInfo.textContent = `الاسم المعتمد في GitHub: ${imgName}`;
-    }
-
-    fields.photoPreview.addEventListener("load", () => {
-      if (!hasUploadedImage && fields.photoPreview.getAttribute("src")) {
-        const imgName = cleanImageName(fields.imageFileName.value);
-        fields.photoInfo.textContent = `تم العثور على الصورة: ${imgName} (${fields.photoPreview.naturalWidth}×${fields.photoPreview.naturalHeight}px)`;
-      }
-    });
-
-    fields.photoPreview.addEventListener("error", () => {
-      if (!hasUploadedImage && fields.photoPreview.getAttribute("src")) {
-        const imgName = cleanImageName(fields.imageFileName.value);
-        fields.photoInfo.textContent = `الاسم المعتمد: ${imgName} (سيُحمّل تلقائياً عند وجود الملف بجنب الصفحة في GitHub)`;
-      }
-    });
-
-    function updatePhotoStats(vcardText) {
-      if (!hasUploadedImage || !currentPhotoField) return;
-      const kb = (new Blob([vcardText]).size / 1024).toFixed(1);
-      const imgName = cleanImageName(fields.imageFileName.value);
-      fields.photoInfo.textContent = `الاسم: ${imgName || "صورة مرفوعة"} | الأبعاد: ${currentPhotoDimensions} | حجم VCF: ${kb} KB`;
-    }
-
-    function updateHint() {
-      if (currentMode === "company") {
-        orderHint.textContent =
-          "ترتيب الشركة: اسم الشركة | التخصص | اسم الملف | اسم التصويرة | الهاتف الرئيسي | الثانوي | البريد | الرابط | العنوان | المدينة | البلد | GPS | رابط الخريطة | ملاحظة";
-      } else {
-        orderHint.textContent =
-          "ترتيب الفرد: الاسم الشخصي | الاسم العائلي | التخصص | اسم الملف | اسم التصويرة | الهاتف الرئيسي | الثانوي | البريد | الرابط | العنوان | المدينة | البلد | GPS | رابط الخريطة | ملاحظة";
-      }
-    }
-
-    function setMode(mode) {
-      currentMode = mode;
-      const isCompany = mode === "company";
-
-      modeCompanyBtn.classList.toggle("active", isCompany);
-      modePersonBtn.classList.toggle("active", !isCompany);
-
-      companyFields.classList.toggle("hidden", !isCompany);
-      personFields.classList.toggle("hidden", isCompany);
-
-      updateHint();
-      buildVcf();
-    }
-
-    modePersonBtn.addEventListener("click", () => setMode("person"));
-    modeCompanyBtn.addEventListener("click", () => setMode("company"));
-
-    function parseOrderedText(rawText) {
-      const normalized = rawText.replace(/\r\n|\r/g, "\n");
-      if (!normalized.trim()) return [];
-
-      const rawLines = normalized.split("\n");
-      if (rawLines.length > 1) {
-        return rawLines.map((line) => line.trim());
-      }
-
-      const singleLine = rawLines[0].trim();
-      const parts = singleLine.split(/\s*\|\s*/);
-      if (parts.length >= 3) {
-        return parts.map((p) => p.trim());
-      }
-
-      return [singleLine];
-    }
-
-    function applyOrderedData() {
-      const items = parseOrderedText(fields.bulkInput.value);
-      if (!items.length) {
-        fields.status.textContent = "الصق نصاً مرتباً أولاً.";
-        return;
-      }
-
-      let idx = 0;
-
-      if (currentMode === "company") {
-        fields.companyName.value = items[idx++] || "";
-      } else {
-        fields.firstName.value = items[idx++] || "";
-        fields.lastName.value = items[idx++] || "";
-      }
-
-      fields.title.value = items[idx++] || "";
-      fields.fileName.value = items[idx++] || "";
-      fields.imageFileName.value = items[idx++] || DEFAULT_IMAGE_NAME;
-      fields.phoneMain.value = items[idx++] || "";
-      fields.phoneAlt.value = items[idx++] || "";
-      fields.email.value = items[idx++] || "";
-      fields.url.value = items[idx++] || "";
-      fields.street.value = items[idx++] || "";
-      fields.city.value = items[idx++] || "";
-      fields.country.value = items[idx++] || "";
-      fields.geo.value = items[idx++] || "";
-      fields.mapUrl.value = items[idx++] || "";
-      fields.note.value = items[idx++] || "";
-
-      syncImagePreviewByName();
-      buildVcf();
-      fields.status.textContent = "تم توزيع البيانات المرتبة وتوليد كود VCF.";
-    }
-
-    document.getElementById("applyBulkBtn").addEventListener("click", applyOrderedData);
-
-    fields.bulkInput.addEventListener("paste", () => {
-      setTimeout(() => {
-        if (fields.bulkInput.value.trim()) {
-          applyOrderedData();
-        }
-      }, 0);
-    });
-
-    function buildVcf() {
-      const first = fields.firstName.value.trim();
-      const last = fields.lastName.value.trim();
-      const company = fields.companyName.value.trim();
-      const title = fields.title.value.trim();
-      const imgName = cleanImageName(fields.imageFileName.value);
-      const p1 = cleanPhone(fields.phoneMain.value);
-      const p2 = cleanPhone(fields.phoneAlt.value);
-      const email = fields.email.value.trim();
-      const url = fields.url.value.trim();
-      const street = fields.street.value.trim();
-      const city = fields.city.value.trim();
-      const country = fields.country.value.trim();
-      const geoFormatted = formatGeo(fields.geo.value);
-      const mapUrl = fields.mapUrl.value.trim();
-      const note = fields.note.value.trim();
-
-      const activeNameSource = currentMode === "company"
-        ? company
-        : `${first} ${last}`.trim();
-
-      const hasAnyInput = [
-        activeNameSource,
-        title,
-        imgName,
-        p1,
-        p2,
-        email,
-        url,
-        street,
-        city,
-        country,
-        geoFormatted,
-        mapUrl,
-        note,
-        currentPhotoField
-      ].some(Boolean);
-
-      if (!hasAnyInput) {
-        fields.output.value = "";
-        return;
-      }
-
-      const lines = [
-        "BEGIN:VCARD",
-        "VERSION:3.0"
-      ];
-
-      if (currentMode === "company") {
-        if (company) {
-          lines.push(`N:${escapeVcf(company)};;;;`);
-          lines.push(`FN:${escapeVcf(company)}`);
-          lines.push(`ORG:${escapeVcf(company)}`);
-        }
-      } else {
-        if (first || last) {
-          lines.push(`N:${escapeVcf(last)};${escapeVcf(first)};;;`);
-        }
-        if (activeNameSource) {
-          lines.push(`FN:${escapeVcf(activeNameSource)}`);
-        }
-      }
-
-      if (title) lines.push(`TITLE:${escapeVcf(title)}`);
-      if (p1) lines.push(`TEL;TYPE=CELL,VOICE,WHATSAPP:${escapeVcf(p1)}`);
-      if (p2) lines.push(`TEL;TYPE=CELL,VOICE:${escapeVcf(p2)}`);
-      if (email) lines.push(`EMAIL:${escapeVcf(email)}`);
-      if (url) lines.push(`URL:${escapeVcf(url)}`);
-      if (mapUrl) lines.push(`URL;TYPE=MAP:${escapeVcf(mapUrl)}`);
-      if (street || city || country) {
-        lines.push(`ADR;TYPE=WORK:;;${escapeVcf(street)};${escapeVcf(city)};;;${escapeVcf(country)}`);
-      }
-      if (geoFormatted) {
-        lines.push(`GEO:${geoFormatted}`);
-      }
-
-      const fullNoteParts = [];
-      if (note) fullNoteParts.push(note);
-      if (mapUrl) fullNoteParts.push(`Map: ${mapUrl}`);
-      if (fullNoteParts.length) {
-        lines.push(`NOTE:${escapeVcf(fullNoteParts.join(" | "))}`);
-      }
-
-      if (currentPhotoField) {
-        lines.push(currentPhotoField);
-      } else if (imgName) {
-        const ext = imgName.split(".").pop().toLowerCase();
-        const typeAttr = ext === "png" ? ";TYPE=PNG" : (ext === "jpg" || ext === "jpeg" ? ";TYPE=JPEG" : "");
-        lines.push(`PHOTO;VALUE=uri${typeAttr}:${escapeVcf(imgName)}`);
-      }
-
-      lines.push("END:VCARD");
-      const vcard = lines.join("\r\n");
-      fields.output.value = vcard;
-      updatePhotoStats(vcard);
-    }
-
-    fields.pic.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) {
-        hasUploadedImage = false;
-        currentPhotoField = "";
-        currentPhotoDimensions = "";
-        syncImagePreviewByName();
-        buildVcf();
-        return;
-      }
-
-      if (!cleanImageName(fields.imageFileName.value) && file.name) {
-        fields.imageFileName.value = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
-      }
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const targetW = 160;
-          const ratio = Math.min(1, targetW / img.width);
-          const w = Math.max(1, Math.round(img.width * ratio));
-          const h = Math.max(1, Math.round(img.height * ratio));
-
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.6);
-          const base64 = dataUrl.split(",")[1];
-          hasUploadedImage = true;
-          currentPhotoField = "PHOTO;ENCODING=b;TYPE=JPEG:" + foldLines(base64, 72);
-          currentPhotoDimensions = `${w}×${h}px`;
-
-          fields.photoPreview.src = dataUrl;
-          fields.photoPreview.style.display = "block";
-          buildVcf();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    Object.values(fields).forEach((el) => {
-      if (el && el.tagName === "INPUT" && el.type !== "file") {
-        el.addEventListener("input", () => {
-          if (el === fields.imageFileName && !hasUploadedImage) {
-            syncImagePreviewByName();
-          }
-          buildVcf();
-          fields.status.textContent = "";
-        });
-      }
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", async () => {
-      if (!fields.output.value) {
-        fields.status.textContent = "المحتوى فارغ، أدخل البيانات أولاً.";
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(fields.output.value);
-        fields.status.textContent = "تم نسخ محتوى VCF بنجاح.";
-      } catch {
-        fields.output.select();
-        document.execCommand("copy");
-        fields.status.textContent = "تم تحديد ونسخ النص.";
-      }
-    });
-
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      if (!fields.output.value) {
-        fields.status.textContent = "المحتوى فارغ، أدخل البيانات أولاً.";
-        return;
-      }
-      const blob = new Blob([fields.output.value], { type: "text/vcard;charset=utf-8" });
-      const link = document.createElement("a");
-      const fallbackName = currentMode === "company"
-        ? fields.companyName.value
-        : `${fields.firstName.value} ${fields.lastName.value}`.trim();
-      const nameSource = fields.fileName.value || fallbackName || "contact";
-      const finalName = `${sanitizeFileName(nameSource)}.vcf`;
-      link.href = URL.createObjectURL(blob);
-      link.download = finalName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(link.href);
-      fields.status.textContent = `تم تحميل ${finalName} بنجاح.`;
-    });
-
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      ["bulkInput", "firstName", "lastName", "companyName", "title", "fileName", "phoneMain", "phoneAlt", "email", "url", "street", "city", "country", "geo", "mapUrl", "note"]
-        .forEach((key) => { fields[key].value = ""; });
-      fields.imageFileName.value = DEFAULT_IMAGE_NAME;
-      fields.pic.value = "";
-      hasUploadedImage = false;
-      currentPhotoField = "";
-      currentPhotoDimensions = "";
-      syncImagePreviewByName();
-      buildVcf();
-      fields.status.textContent = "تم تفريغ جميع الحقول.";
-    });
-
-    syncImagePreviewByName();
-  </script>
+    <p class="footer-note">القنيطرة، المغرب</p>
+  </main>
 </body>
 </html>
